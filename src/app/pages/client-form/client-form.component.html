@@ -1,0 +1,100 @@
+<h2 class="client-form__title">{{ title }}</h2>
+<form
+  class="client-form"
+  [formGroup]="form"
+  (ngSubmit)="onSubmit()"
+  autocomplete="off"
+>
+  <!-- Bloque: Datos personales -->
+  <div class="client-form__block">
+    <div class="client-form__block-title">Datos personales</div>
+    <div class="client-form__row">
+      <div class="client-form__field">
+        <label class="client-form__label">Nombre completo</label>
+        <input class="client-form__input" type="text" formControlName="name" />
+        <div *ngIf="getError('name')" class="client-form__error">
+          {{ getError("name") }}
+        </div>
+      </div>
+      <div class="client-form__field">
+        <label class="client-form__label">Identificación</label>
+        <input
+          class="client-form__input"
+          type="text"
+          formControlName="identification"
+        />
+        <div *ngIf="getError('identification')" class="client-form__error">
+          {{ getError("identification") }}
+        </div>
+      </div>
+    </div>
+    <div class="client-form__row">
+      <div class="client-form__field">
+        <label class="client-form__label">Género</label>
+        <select class="client-form__input" formControlName="gender">
+          <option value="" disabled>Selecciona</option>
+          @for(g of generos; track $index){
+          <option [value]="g.value">{{ g.label }}</option>
+          }
+        </select>
+        <div *ngIf="getError('gender')" class="client-form__error">
+          {{ getError("gender") }}
+        </div>
+      </div>
+      <div class="client-form__field">
+        <label class="client-form__label">Edad</label>
+        <input class="client-form__input" type="number" formControlName="age" />
+        <div *ngIf="getError('age')" class="client-form__error">
+          {{ getError("age") }}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bloque: Información -->
+  <div class="client-form__block">
+    <div class="client-form__block-title">Información</div>
+    <div class="client-form__row">
+      <div class="client-form__field">
+        <label class="client-form__label">Teléfono</label>
+        <input class="client-form__input" type="text" formControlName="phone" />
+        <div *ngIf="getError('phone')" class="client-form__error">
+          {{ getError("phone") }}
+        </div>
+      </div>
+      <div class="client-form__field">
+        <label class="client-form__label">Dirección</label>
+        <input
+          class="client-form__input"
+          type="text"
+          formControlName="address"
+        />
+        <div *ngIf="getError('address')" class="client-form__error">
+          {{ getError("address") }}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bloque: Datos Sensibles -->
+  <div class="client-form__block">
+    <div class="client-form__block-title">Datos sensibles</div>
+    <div class="client-form__row">
+      <div class="client-form__field client-form__field--wide">
+        <label class="client-form__label">Contraseña</label>
+        <input
+          class="client-form__input"
+          type="password"
+          formControlName="password"
+        />
+        <div *ngIf="getError('password')" class="client-form__error">
+          {{ getError("password") }}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="client-form__actions">
+    <button class="client-form__btn" type="submit">Guardar</button>
+  </div>
+</form>

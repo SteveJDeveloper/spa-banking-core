@@ -1,0 +1,83 @@
+<app-section
+    title="Reportes"
+    description="Obten el reporte completo de los movimientos de una cuenta especifica"
+    [showActions]="false"
+></app-section>
+<form
+  class="report-form"
+  autocomplete="off"
+>
+  <!-- Bloque: Cuenta -->
+  <div class="report-form__block">
+    <div class="report-form__block-title">Datos de la cuenta</div>
+    <div class="report-form__row">
+      <div class="report-form__field">
+        <label class="report-form__label">Número de Cuenta</label>
+        <input
+          class="report-form__input"
+          type="text"
+          value="{{ account?.accountNumber }}"
+        />
+      </div>
+      <div class="report-form__field">
+        <label class="report-form__label">Tipo de Cuenta</label>
+        <input
+          class="report-form__input"
+          type="text"
+          value="{{ account?.accountType }}"
+        />
+      </div>
+    </div>
+  </div>
+
+  <!-- Bloque: Información -->
+  <div class="report-form__block">
+    <div class="report-form__block-title">Información</div>
+    <div class="report-form__row">
+      <div class="report-form__field">
+        <label class="report-form__label">Saldo</label>
+        <input
+          class="report-form__input"
+          type="text"
+          value="{{ account?.balance }}"
+        />
+      </div>
+      <div class="report-form__field">
+        <label class="report-form__label">Cliente</label>
+        <input
+          class="report-form__input"
+          type="text"
+          value="{{ account?.name }}"
+        />
+      </div>
+    </div>
+  </div>
+
+  <!-- Bloque: Fechas de reporte -->
+  <div class="report-form__block">
+    <div class="report-form__block-title">Fechas de reporte</div>
+    <div class="report-form__row">
+      <div class="report-form__field">
+        <label class="report-form__label">Desde</label>
+        <input
+          class="report-form__input"
+          type="date"
+          name="fromDate"
+          [(ngModel)]="fromDate"
+        />
+      </div>
+      <div class="report-form__field">
+        <label class="report-form__label">Hasta</label>
+        <input
+          class="report-form__input"
+          type="date"
+          name="toDate"
+          [(ngModel)]="toDate"
+        />
+      </div>
+    </div>
+  </div>
+  <div class="report-form__actions">
+    <button class="report-form__btn" (click)="generateReport()">Generar Reporte</button>
+  </div>
+</form>

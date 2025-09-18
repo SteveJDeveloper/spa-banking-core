@@ -1,0 +1,51 @@
+<div class="table">
+	<table class="table__table">
+		<thead>
+			<tr>
+				@for(col of columns; track $index){
+					<th class="table__th">{{ col.label }}</th>
+				}
+				<th class="table__th">Acciones</th>
+			</tr>
+		</thead>
+		<tbody>
+			@for(row of paginatedData; let i = $index; track $index){
+				<tr>
+					@for(col of columns; track $index){
+						<td class="table__td">
+							<span>{{ getNestedValue(row, col.key) }}</span>
+						</td>
+					}
+					<td class="table__td table__td--actions" style="position:relative;">
+						<button class="table__actions-btn" (click)="toggleMenu(i)">⋮</button>
+									<div 
+										class="table__actions-menu" 
+										*ngIf="openMenuIndex === i"
+										(mouseleave)="closeMenu()"
+										style="position:absolute; right:0; z-index:10; background:#fff; border:1px solid #eee; border-radius:4px; box-shadow:0 2px 8px rgba(0,0,0,0.08); min-width:120px;"
+									>
+										@for(action of customActions; track $index){
+											<button class="table__actions-item" (click)="action.fn(row)">{{ action.label }}</button>
+										}
+										<button class="table__actions-item" (click)="onEdit(row.id)">Editar</button>
+										<button class="table__actions-item" (click)="onDelete(row.id)">Eliminar</button>
+									</div>
+					</td>
+				</tr>
+			}
+		</tbody>
+	</table>
+
+	<div class="table__pagination">
+		<label class="table__pagination-label">
+			Mostrar
+			<select class="table__pagination-select" [(ngModel)]="pageSize" (ngModelChange)="goToPage(1)">
+				<option *ngFor="let size of [10,20,40,60,80,100]" [value]="size">{{ size }}</option>
+			</select>
+			por página
+		</label>
+		<button class="table__pagination-btn" [disabled]="page === 1" (click)="goToPage(page - 1)">&lt;</button>
+		<span class="table__pagination-info">Página {{ page }} de {{ totalPages }}</span>
+		<button class="table__pagination-btn" [disabled]="page === totalPages" (click)="goToPage(page + 1)">&gt;</button>
+	</div>
+</div>

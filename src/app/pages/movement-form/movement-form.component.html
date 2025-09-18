@@ -1,0 +1,90 @@
+<h2 class="movement-form__title">{{ title }}</h2>
+<form
+  class="movement-form"
+  [formGroup]="form"
+  (ngSubmit)="onSubmit()"
+  autocomplete="off"
+>
+  <!-- Bloque: Origen del movimiento -->
+  <div class="movement-form__block">
+    <div class="movement-form__block-title">Origen del movimiento</div>
+    <div class="movement-form__row">
+      <div class="movement-form__field">
+        <label class="movement-form__label">Cliente</label>
+        @if(isEditMode){
+        <input
+          class="movement-form__input"
+          type="text"
+          formControlName="clientId"
+          [disabled]="true"
+        />
+        } @else {
+        <select class="movement-form__input" formControlName="clientId">
+          <option value="" disabled>Selecciona</option>
+          @for(client of clients; track $index){
+          <option [value]="client.id">{{ client.name }}</option>
+          }
+        </select>
+        <div *ngIf="getError('clientId')" class="movement-form__error">
+          {{ getError("clientId") }}
+        </div>
+        }
+      </div>
+      <div class="movement-form__field">
+        <label class="movement-form__label">Cuenta</label>
+        @if(isEditMode){
+        <input
+          class="movement-form__input"
+          type="number"
+          formControlName="accountNumber"
+          [disabled]="true"
+        />
+        } @else {
+        <select class="movement-form__input" formControlName="accountNumber">
+          <option value="" disabled>Selecciona</option>
+          @for(account of accounts; track $index){
+          <option [value]="account.accountNumber">
+            {{ account.accountNumber }}
+          </option>
+          }
+        </select>
+        <div *ngIf="getError('accountNumber')" class="movement-form__error">
+          {{ getError("accountNumber") }}
+        </div>
+        }
+      </div>
+    </div>
+  </div>
+  <!-- Bloque: Movimiento -->
+  <div class="movement-form__block">
+    <div class="movement-form__block-title">Datos del Movimiento</div>
+    <div class="movement-form__row">
+      <div class="movement-form__field">
+        <label class="movement-form__label">Tipo de movimiento</label>
+        <select class="movement-form__input" formControlName="movementType">
+          <option value="" disabled>Selecciona</option>
+          @for(type of movementTypes; track $index) {
+          <option [value]="type.value">{{ type.label }}</option>
+          }
+        </select>
+        <div *ngIf="getError('movementType')" class="movement-form__error">
+          {{ getError("movementType") }}
+        </div>
+      </div>
+      <div class="movement-form__field">
+        <label class="movement-form__label">Valor ($)</label>
+        <input
+          class="movement-form__input"
+          type="number"
+          formControlName="value"
+        />
+        <div *ngIf="getError('value')" class="movement-form__error">
+          {{ getError("value") }}
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="movement-form__actions">
+    <button class="movement-form__btn" type="submit">Guardar</button>
+  </div>
+</form>

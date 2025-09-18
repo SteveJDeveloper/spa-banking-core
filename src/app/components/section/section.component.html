@@ -1,0 +1,10 @@
+<div class="section">
+  <div class="section__title">{{ title }}</div>
+  <div class="section__description">{{ description }}</div>
+  @if(showActions){
+    <div class="section__actions">
+      <input class="section__search" type="text" placeholder="Buscar" (input)="changeSearchTerm($event)">
+      <button class="section__create" (click)="create.emit()">Nuevo</button>
+    </div>
+  }
+</div>

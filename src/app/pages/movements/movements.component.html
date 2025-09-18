@@ -1,0 +1,19 @@
+<app-section 
+  title="Movimientos"
+  description="Gestión de movimientos del sistema bancario"
+  (search)="searchContentByAccountNumber($event)"
+  (create)="navigateToCreate()"
+></app-section>
+<app-table 
+  [data]="movements" 
+  [columns]="columns"
+  [editFn]="navigateToEdit.bind(this)"
+  [deleteFn]="onDeleteMovement.bind(this)"
+></app-table>
+@if(showDeleteModal){
+  <app-modal 
+    (confirmDelete)="confirmDelete()"
+    (cancelDelete)="cancelDelete()"
+    (closeModal)="cancelDelete()"
+  ></app-modal>
+}

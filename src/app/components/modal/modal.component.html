@@ -1,0 +1,19 @@
+<div class="modal">
+	<div class="modal__overlay"></div>
+	<div class="modal__container">
+		<button class="modal__close" aria-label="Cerrar" (click)="close()">&#10006;</button>
+		<div class="modal__icon">
+			<svg width="64" height="64" viewBox="0 0 64 64" fill="none">
+				<circle cx="32" cy="32" r="32" fill="#F8D7DA"/>
+				<path d="M20 20L44 44" stroke="#D9534F" stroke-width="4" stroke-linecap="round"/>
+				<path d="M44 20L20 44" stroke="#D9534F" stroke-width="4" stroke-linecap="round"/>
+			</svg>
+		</div>
+		<div class="modal__title">¿Estás seguro?</div>
+		<div class="modal__text">¿Realmente deseas eliminar estos registros? Este proceso no se puede deshacer.</div>
+		<div class="modal__actions">
+			<button class="modal__btn modal__btn--cancel" (click)="cancel()">Cancelar</button>
+			<button class="modal__btn modal__btn--delete" (click)="confirm()">Eliminar</button>
+		</div>
+	</div>
+</div>

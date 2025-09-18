@@ -1,0 +1,21 @@
+
+<app-section 
+  title="Cuentas" 
+  description="Gestión de cuentas del sistema bancario"
+  (search)="searchContentByAccountNumber($event)"
+  (create)="navigateToCreate()"
+></app-section>
+<app-table 
+  [data]="accounts" 
+  [columns]="columns" 
+  [customActions]="customActions"
+  [editFn]="navigateToEdit.bind(this)"
+  [deleteFn]="onDeleteAccount.bind(this)"
+></app-table>
+@if(showDeleteModal){
+  <app-modal 
+    (confirmDelete)="confirmDelete()"
+    (cancelDelete)="cancelDelete()"
+    (closeModal)="cancelDelete()"
+  ></app-modal>
+}

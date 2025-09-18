@@ -1,0 +1,20 @@
+<app-section 
+  title="Clientes" 
+  description="Gestión de clientes del sistema bancario"
+  (search)="searchContentByName($event)" 
+  (create)="navigateToCreate()"
+></app-section>
+<app-table
+  [data]="clients" 
+  [columns]="columns" 
+  [editFn]="navigateToEdit.bind(this)"
+  [deleteFn]="onDeleteClient.bind(this)"
+  [customActions]="customActions"
+></app-table>
+@if(showDeleteModal){
+  <app-modal 
+    (confirmDelete)="confirmDelete()"
+    (cancelDelete)="cancelDelete()"
+    (closeModal)="cancelDelete()"
+  ></app-modal>
+}

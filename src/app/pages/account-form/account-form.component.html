@@ -1,0 +1,78 @@
+<h2 class="account-form__title">{{ title }}</h2>
+<form
+  class="account-form"
+  [formGroup]="form"
+  (ngSubmit)="onSubmit()"
+  autocomplete="off"
+>
+  <!-- Bloque: Cuenta -->
+  <div class="account-form__block">
+    <div class="account-form__block-title">Datos de la cuenta</div>
+    <div class="account-form__row">
+      <div class="account-form__field">
+        <label class="account-form__label">Número de Cuenta</label>
+        <input
+          class="account-form__input"
+          type="number"
+          formControlName="accountNumber"
+        />
+        <div *ngIf="getError('accountNumber')" class="account-form__error">
+          {{ getError("accountNumber") }}
+        </div>
+      </div>
+      <div class="account-form__field">
+        <label class="account-form__label">Tipo de Cuenta</label>
+        <select
+          class="account-form__input"
+          id="accountType"
+          formControlName="accountType"
+        >
+          <option value="">Seleccione...</option>
+          @for(type of accountTypes; track $index) {
+          <option [value]="type.value">{{ type.label }}</option>
+          }
+        </select>
+        <div *ngIf="getError('accountType')" class="account-form__error">
+          {{ getError("accountType") }}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bloque: Configuración -->
+  <div class="account-form__block">
+    <div class="account-form__block-title">Configuración</div>
+    <div class="account-form__row">
+      <div class="account-form__field">
+        <label class="account-form__label">Saldo</label>
+        <input
+          class="account-form__input"
+          type="number"
+          formControlName="balance"
+        />
+        <div *ngIf="getError('balance')" class="account-form__error">
+          {{ getError("balance") }}
+        </div>
+      </div>
+      <div class="account-form__field">
+        <label class="account-form__label">Cliente</label>
+        <select
+          class="account-form__input"
+          id="clientId"
+          formControlName="clientId"
+        >
+          <option value="">Seleccione...</option>
+          @for(client of clients; track $index) {
+          <option [value]="client.id">{{ client.name }}</option>
+          }
+        </select>
+        <div *ngIf="getError('clientId')" class="account-form__error">
+          {{ getError("clientId") }}
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="account-form__actions">
+    <button class="account-form__btn" type="submit">Guardar</button>
+  </div>
+</form>
